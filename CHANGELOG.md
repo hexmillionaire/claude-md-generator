@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Security: table cells drop backslashes that directly precede a pipe before escaping it. A repository string such as `a\|b` was rendered as `a\\|b`, which Markdown reads as a literal backslash and a live column break, so it could add a column to a generated table (CodeQL `js/incomplete-sanitization`).
+
 ## 0.1.2 — 2026-11-10
 
 - Security: output files are never written through a symlink. A cloned repository could plant `CLAUDE.md`, `CLAUDE.generated.md` or `AGENTS.md` as a link to any file on the machine (git preserves symlinks); the tool now `lstat`s the target, refuses links and non-regular files, creates new files exclusively, and replaces existing ones with `--force` via a sibling temp file and atomic rename.

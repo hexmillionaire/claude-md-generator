@@ -6,6 +6,7 @@ import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { scan } from "../src/scan.js";
 import { render } from "../src/render.js";
+import { cell } from "../src/text.js";
 
 const fixtures = join(dirname(fileURLToPath(import.meta.url)), "fixtures");
 const fx = (name) => scan(join(fixtures, name));
@@ -131,6 +132,16 @@ test("never reads real .env files — only example/template env files", async ()
 
 // Repo-sourced strings are rendered into a file agents treat as instructions.
 // None of them may introduce a heading, list, fence or extra line.
+test("table cells: a backslash before a pipe cannot reopen the column break", () => {
+  assert.equal(cell("a|b"), "a\\|b");
+  assert.equal(cell("a\\|b"), "a\\|b");
+  assert.equal(cell("a\\\\\\|b|c"), "a\\|b\\|c");
+  // Backslashes elsewhere are data and stay as written.
+  assert.equal(cell("C:\\tools\\run"), "C:\\tools\\run");
+  // No pipe in the result is left unescaped or escaped by more than one backslash.
+  for (const value of ["x\\|y", "\\\\|", "|", "a\\\\\\\\|b"]) assert.doesNotMatch(cell(value), /(^|[^\\])\||\\\\\|/);
+});
+
 test("repository strings cannot inject Markdown structure into the output", () => {
   const d = mkdtempSync(join(tmpdir(), "cmg-inject-"));
   mkdirSync(join(d, ".github", "workflows"), { recursive: true });

@@ -20,9 +20,13 @@ export function flat(value, max = 200) {
   return s;
 }
 
-/** `flat`, plus pipe escaping for Markdown table cells. */
+/**
+ * `flat`, plus pipe escaping for Markdown table cells. Backslashes directly
+ * before a pipe are dropped first: `a\|b` would otherwise become `a\\|b`,
+ * which Markdown reads as a literal backslash followed by a live column break.
+ */
 export function cell(value, max = 200) {
-  return flat(value, max).replace(/\|/g, "\\|");
+  return flat(value, max).replace(/\\*\|/g, "\\|");
 }
 
 /** An array of repo-sourced strings, or [] for anything that is not one. */
