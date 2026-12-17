@@ -17,7 +17,7 @@ Read [CLAUDE.md](CLAUDE.md) first; it's short. The ones that matter:
 ## Workflow
 
 ```bash
-npm test              # Node 18+; CI also runs 20, 22, 24, Windows and macOS
+npm test              # Node 22+; CI also runs 24, 26, Windows and macOS
 npm run try           # generate this repo's CLAUDE.md to stdout
 node bin/claude-md.js ../some-repo --json
 ```

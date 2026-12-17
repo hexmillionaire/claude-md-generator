@@ -1,6 +1,6 @@
 {
   "name": "claude-md-generator",
-  "version": "0.1.3",
+  "version": "0.2.0",
   "description": "Scan any repo and draft a CLAUDE.md your AI coding agent can actually use \u2014 stack, commands, layout, env vars, and a scaffold for the invariants only you know.",
   "type": "module",
   "bin": {
@@ -16,7 +16,7 @@
     "skills"
   ],
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   },
   "scripts": {
     "test": "node --test test/cli.test.js test/scan.test.js",

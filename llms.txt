@@ -2,7 +2,7 @@
 
 > Zero-dependency Node CLI that scans a repository and drafts a CLAUDE.md (the instructions file coding agents read every session): stack, commands, layout, env vars and conventions filled in from the repo; invariants and "where things go" scaffolded as TODOs for the author.
 
-Run in any repo, no install: `npx claude-md-generator`. Node 18+. Reads files only — never executes project code, never uses the network. Never overwrites an existing CLAUDE.md (writes CLAUDE.generated.md instead unless `--force`).
+Run in any repo, no install: `npx claude-md-generator`. Node 22+. Reads files only — never executes project code, never uses the network. Never overwrites an existing CLAUDE.md (writes CLAUDE.generated.md instead unless `--force`).
 
 ## Usage
 

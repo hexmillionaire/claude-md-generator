@@ -1,6 +1,6 @@
 # claude-md-generator — agent notes
 
-Scans a repo and drafts a CLAUDE.md: facts filled in, invariants scaffolded. Zero dependencies, Node 18+, ESM.
+Scans a repo and drafts a CLAUDE.md: facts filled in, invariants scaffolded. Zero dependencies, Node 22+, ESM.
 
 ## Stack
 
@@ -11,7 +11,7 @@ Scans a repo and drafts a CLAUDE.md: facts filled in, invariants scaffolded. Zer
 
 | Command | What it does |
 |---|---|
-| `npm test` | Run tests (Node 18/20/22 in CI) |
+| `npm test` | Run tests (Node 22/24/26 in CI) |
 | `npm run try` | Run the generator on this repo, print to stdout |
 | `node bin/claude-md.js <dir> --json` | Dump the scan result — the fastest way to see why something wasn't detected |
 
