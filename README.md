@@ -54,7 +54,7 @@ npx claude-md-generator --json     # dump the scan (to see what it detected)
 
 If `CLAUDE.md` already exists it will not be touched: the draft goes to `CLAUDE.generated.md` so you can merge by hand.
 
-Requires Node 18+.
+Requires Node 22+.
 
 ---
 
