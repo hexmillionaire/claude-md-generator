@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.3 — 2026-12-17
 
 - Security: table cells drop backslashes that directly precede a pipe before escaping it. A repository string such as `a\|b` was rendered as `a\\|b`, which Markdown reads as a literal backslash and a live column break, so it could add a column to a generated table (CodeQL `js/incomplete-sanitization`).
 
